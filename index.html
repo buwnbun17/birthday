@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#4A0E1C">
+  <title>Happy Birthday!</title>
+  <!-- Font: Playfair Display (judul) + Poppins (teks). Jika offline, otomatis memakai Georgia / font sistem -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;1,400&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="on-intro">
+  <!-- ===== AUDIO (ganti file di assets/audio/ dengan file milikmu, nama harus sama) ===== -->
+  <audio id="bgm" src="assets/sound.mp3" loop preload="none"></audio>
+  <audio id="sfx-pop" src="assets/audio/pop-sound.mp3" preload="auto"></audio>
+  <audio id="sfx-candle" src="assets/audio/candle-sound.mp3" preload="auto"></audio>
+  <audio id="sfx-surprise" src="assets/audio/surprise-sound.mp3" preload="auto"></audio>
+
+  <div id="balloons" aria-hidden="true"></div>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+  <div id="toast" role="status"></div>
+
+  <!-- Kontrol musik (muncul setelah halaman pembuka) -->
+  <div class="audio-ui">
+    <button id="musicBtn" class="icon-btn" aria-label="Putar atau jeda musik">▶</button>
+    <button id="muteBtn" class="icon-btn" aria-label="Matikan atau nyalakan suara">🔊</button>
+    <input id="vol" type="range" min="0" max="1" step="0.05" value="0.5" aria-label="Volume musik">
+  </div>
+
+  <main>
+    <!-- ============ HALAMAN PEMBUKA ============ -->
+    <section id="intro" class="view active">
+      <div class="sparkles" id="sparkles" aria-hidden="true"></div>
+      <div class="intro-box">
+        <span class="mark">✦</span>
+        <h1 class="h1s">A Little Surprise Awaits You</h1>
+        <p class="wish">Ada sesuatu yang disiapkan khusus untukmu.</p>
+        <button class="btn" id="introBtn">Open Your Surprise ♡</button>
+      </div>
+    </section>
+
+    <!-- ============ HALAMAN 1: GREETING ============ -->
+    <section id="home" class="view">
+      <div class="hero">
+        <div class="photo-wrap">
+          <span class="deco d1">✦</span><span class="deco d2">♡</span><span class="deco d3">✧</span>
+          <div class="frame">
+            <!-- FOTO: ganti file assets/images/foto-ulang-tahun.jpg dengan fotomu (nama file harus sama) -->
+            <p class="ph">Taruh fotomu di sini<small>assets/images/foto-ulang-tahun.jpg</small></p>
+            <img src="assets/ft.png" alt="Foto ulang tahun" onerror="this.remove()">
+          </div>
+        </div>
+
+        <div class="text">
+          <p class="small">Amel's birthday</p>
+          <h1>Happy Birthday Kakakk!</h1>
+          <!-- NAMA: ganti "Nama Kamu" -->
+          <h2 class="name">Anisyah Amelia</h2>
+          <!-- TANGGAL: ganti tanggal ulang tahun -->
+          <p class="date">30 November 2026</p>
+          <!-- UCAPAN: edit sesukamu -->
+          <p class="wish">SELAMAT 20 TAHUN KAKAAAKKK! terimakasiih telah hidupp, terimakasiih uda ada di hidup ku, terimakasiih untuk tetap bertahan sejauh inii, semoga kau senantiasa bahagiaa, semoga langkah mu selalu dipermudah, semoga hal hal baik selalu datang kepadamuu, semoga orang' disekeliling muu selalu sayang dan baikk ke kauuu🫰🏻 semoga semua hal yang bersangkutan dengan farmasi juga dipermudah Allah jalannyaa AAMIIN aku sayang kauu, sayang bangeettt 🤍 semoga cowomu nanti greenforest, islam, dan konsisten sifatnya yang baik baikk🤲🏻 semoga km selalu sayang akuu 😗😗 aku sgt berdoa kau selalu bahagiaaa kapanpun dimanapun. lovee uuuuu, selamat datang di 20 kakaaakkkk!!!!!🤍🤍🤍🤍🤍</p>
+          <button class="btn" data-go="memories" data-sfx="surprise">Open Your Surprise ✨</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ HALAMAN 2: OUR MEMORIES ============ -->
+    <section id="memories" class="view">
+      <header class="center">
+        <p class="small">Our Memories</p>
+        <h1 class="h1s">A Little Piece of Our Memories</h1>
+        <!-- PENGANTAR: edit sesukamu -->
+      
+      </header>
+
+      <div class="video-frame">
+        <span class="deco d1">✦</span><span class="deco d2">♡</span>
+        <!-- VIDEO: ganti file assets/videos/video-kenangan.mp4 (cover = assets/images/foto-kenangan.jpg) -->
+        <video id="memVideo" controls playsinline preload="metadata" poster="assets/images/foto-kenangan.jpg">
+          <source src="assets/vid.mp4" type="video/mp4">
+          Browser kamu tidak mendukung video.
+        </video>
+      </div>
+
+      <!-- KUE -->
+      <div class="card cake-card">
+        <h3>Make a wish</h3>
+        <svg id="cake" viewBox="0 0 200 180" role="img" aria-label="Kue ulang tahun">
+          <ellipse cx="100" cy="164" rx="88" ry="10" fill="#B76E79" opacity=".55"/>
+          <rect x="30" y="110" width="140" height="52" rx="14" fill="#800020"/>
+          <path d="M30 124q12 14 23 0t23 0 23 0 23 0 23 0 23 0v-4a14 14 0 0 0-14-14H44a14 14 0 0 0-14 14z" fill="#fff"/>
+          <rect x="48" y="70" width="104" height="44" rx="12" fill="#D8A0A8"/>
+          <path d="M48 84q10 12 17 0t17 0 17 0 17 0 17 0 17 0v-2a12 12 0 0 0-12-12H60a12 12 0 0 0-12 12z" fill="#fff"/>
+          <g class="candle"><rect x="70" y="46" width="8" height="26" rx="3" fill="#fff"/><path class="flame" d="M74 28c7 8 6 15 0 16-6-1-7-8 0-16z" fill="#FFD9B8"/></g>
+          <g class="candle"><rect x="96" y="42" width="8" height="30" rx="3" fill="#B76E79"/><path class="flame" d="M100 24c7 8 6 15 0 16-6-1-7-8 0-16z" fill="#FFD9B8"/></g>
+          <g class="candle"><rect x="122" y="46" width="8" height="26" rx="3" fill="#fff"/><path class="flame" d="M126 28c7 8 6 15 0 16-6-1-7-8 0-16z" fill="#FFD9B8"/></g>
+        </svg>
+        <p id="wishMsg" class="wishmsg">Tekan tombol untuk meniup lilin</p>
+        <button class="btn" id="blowBtn">Blow the Candles</button>
+      </div>
+
+     
+<!-- KEJUTAN KEDUA -->
+<div class="card surprise-card">
+  <h3>And here's another little memory...</h3>
+ 
+
+  <button class="btn" id="giftBtn">
+    Open 
+  </button>
+
+  <div id="secret" class="secret" aria-hidden="true">
+    <div class="secret-inner">
+    
+
+      <div class="video-frame surprise-video">
+        <video id="surpriseVideo" controls playsinline preload="metadata">
+          <source src="assets/vid2.mp4" type="video/mp4">
+          Browser kamu tidak mendukung video.
+        </video>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+      <!-- PENUTUP -->
+      <footer class="closing">
+        <span class="star s1">✦</span><span class="star s2">✧</span><span class="star s3">✦</span>
+        <p>Selamat datang di 20 kakakk!</p>
+       <br>
+        <button class="btn ghost" data-go="home">← Kembali ke halaman utama</button>
+        <p class="made">Made with bunga cantik nan imut ♡</p>
+      </footer>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
